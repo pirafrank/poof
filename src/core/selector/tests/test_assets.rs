@@ -486,12 +486,16 @@ mod tests {
         assert!(binaries.is_some());
         let binaries = binaries.unwrap();
         assert!(!binaries.is_empty() && binaries.len() == 2);
-        assert!(binaries
-            .iter()
-            .any(|asset| asset.contains("kubectx_v0.9.5_linux_x86_64.tar.gz")));
-        assert!(binaries
-            .iter()
-            .any(|asset| asset.contains("kubens_v0.9.5_linux_x86_64.tar.gz")));
+        assert!(
+            binaries
+                .iter()
+                .any(|asset| asset.contains("kubectx_v0.9.5_linux_x86_64.tar.gz"))
+        );
+        assert!(
+            binaries
+                .iter()
+                .any(|asset| asset.contains("kubens_v0.9.5_linux_x86_64.tar.gz"))
+        );
     }
 
     #[test]
@@ -502,12 +506,16 @@ mod tests {
         assert!(binaries.is_some());
         let binaries = binaries.unwrap();
         assert!(!binaries.is_empty() && binaries.len() == 2);
-        assert!(binaries
-            .iter()
-            .any(|asset| asset.contains("kubectx_v0.9.5_linux_armv7.tar.gz")));
-        assert!(binaries
-            .iter()
-            .any(|asset| asset.contains("kubens_v0.9.5_linux_armv7.tar.gz")));
+        assert!(
+            binaries
+                .iter()
+                .any(|asset| asset.contains("kubectx_v0.9.5_linux_armv7.tar.gz"))
+        );
+        assert!(
+            binaries
+                .iter()
+                .any(|asset| asset.contains("kubens_v0.9.5_linux_armv7.tar.gz"))
+        );
     }
 
     #[test]

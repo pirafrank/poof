@@ -25,8 +25,10 @@ fn test_validate_tar_limits_rejects_oversized_entry() {
     let result = validate_tar_limits(std::fs::File::open(archive_path).unwrap());
 
     assert!(result.is_err());
-    assert!(result
-        .unwrap_err()
-        .to_string()
-        .contains("extraction limits"));
+    assert!(
+        result
+            .unwrap_err()
+            .to_string()
+            .contains("extraction limits")
+    );
 }

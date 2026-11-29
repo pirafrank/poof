@@ -7,7 +7,7 @@ use crate::{
     models::spell::Spell,
     utils::semver::{SemverStringPrefix, Version},
 };
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use log::{debug, error, info, warn};
 use rayon::prelude::*;
 

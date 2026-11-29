@@ -25,7 +25,7 @@ use crate::{
     models::slug::Slug,
     utils::{semver::SemverStringPrefix, string::validate_version},
 };
-use anyhow::{anyhow, bail, Context, Result};
+use anyhow::{Context, Result, anyhow, bail};
 use log::{debug, info, warn};
 
 /// Download and install a GitHub release binary for `repo`.
@@ -516,7 +516,10 @@ fn check_for_same_named_binary_in_bin_dir(slug: &Slug, exec_in_bin: &Path) -> Re
             }
         } else {
             // it's not a symlink, so it's likely a foreign binary
-            bail!("An unrecognized binary named '{}' found in bin directory. Please remove it and try again.", exec_in_bin.to_string_lossy());
+            bail!(
+                "An unrecognized binary named '{}' found in bin directory. Please remove it and try again.",
+                exec_in_bin.to_string_lossy()
+            );
         }
     } else {
         // no file with the same name found in bin directory, so we can proceed.

@@ -1,9 +1,9 @@
 //! GitHub API interaction for fetching releases and assets.
 
-use anyhow::{anyhow, bail, Context, Result};
+use anyhow::{Context, Result, anyhow, bail};
 use log::{debug, error, info};
-use reqwest::blocking::{Client, RequestBuilder};
 use reqwest::Url;
+use reqwest::blocking::{Client, RequestBuilder};
 
 use crate::core::selector::get_env_compatible_assets;
 use crate::models::slug::Slug;

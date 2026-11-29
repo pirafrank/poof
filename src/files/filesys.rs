@@ -180,7 +180,7 @@ pub fn create_repo_symlink(
             return Err(format!(
                 "Refusing to replace non-symlink {}",
                 target.display()
-            ))
+            ));
         }
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
         Err(error) => return Err(format!("Cannot inspect {}: {error}", target.display())),

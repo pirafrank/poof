@@ -274,7 +274,9 @@ mod tests {
             #[cfg(target_os = "linux")]
             assert!(path_str.ends_with(&format!(".config/{}/config", APP_NAME)));
             #[cfg(target_os = "macos")]
-            assert!(path_str.ends_with(&format!("Library/Application Support/{}/config", APP_NAME)));
+            assert!(
+                path_str.ends_with(&format!("Library/Application Support/{}/config", APP_NAME))
+            );
             #[cfg(target_os = "windows")]
             assert!(path_str.ends_with(&format!("AppData\\Roaming\\{}\\config", APP_NAME)));
         }

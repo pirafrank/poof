@@ -5,7 +5,7 @@
 //! It requires no root access and no system-level package manager.
 #![warn(missing_docs)]
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use clap::Parser;
 use log::{debug, error, info};
 use std::process::ExitCode;
@@ -133,7 +133,10 @@ fn run() -> Result<ExitCode> {
                 match commands::list::list_installed_versions_per_slug(&repo)? {
                     Some(spell) => vec![spell],
                     None => {
-                        bail!("Repository '{}' not found. Check installed binaries using 'list' command.", repo);
+                        bail!(
+                            "Repository '{}' not found. Check installed binaries using 'list' command.",
+                            repo
+                        );
                     }
                 }
             } else {

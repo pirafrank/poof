@@ -1,6 +1,6 @@
 //! Main file handling 'unlink' command
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use log::info;
 use std::io::{self, Write};
 

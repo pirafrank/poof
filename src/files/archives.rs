@@ -12,7 +12,7 @@ use tar::Archive;
 use xz2::read::XzDecoder;
 use zip::read::ZipArchive;
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 
 /// Fallback subdirectory name used when an archive's own directory cannot be determined.
 const OUTPUT_DIR: &str = "output";

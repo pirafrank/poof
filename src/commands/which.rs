@@ -1,6 +1,6 @@
 //! Main file handling 'which' command
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use std::fs;
 use std::path::{Path, PathBuf};
 

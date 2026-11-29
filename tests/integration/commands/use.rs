@@ -230,8 +230,8 @@ fn test_use_non_executable_installation_preserves_default() -> Result<(), Box<dy
 
 #[serial]
 #[test]
-fn test_use_links_only_usable_files_including_nested_binaries(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn test_use_links_only_usable_files_including_nested_binaries()
+-> Result<(), Box<dyn std::error::Error>> {
     use std::os::unix::fs::PermissionsExt;
 
     let fixture = TestFixture::new()?;

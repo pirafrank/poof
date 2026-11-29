@@ -1,9 +1,9 @@
 //! Main file handling 'uninstall' command
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use log::{debug, info};
 use std::fs;
-use std::io::{stdin, stdout, Write};
+use std::io::{Write, stdin, stdout};
 use std::path::Path;
 
 use crate::cli::UninstallArgs;

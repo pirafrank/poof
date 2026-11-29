@@ -1,8 +1,8 @@
 //! `user/repo` slug type with validation.
 
 use crate::utils::string::is_safe_component;
-use anyhow::bail;
 use anyhow::Error;
+use anyhow::bail;
 
 /// A validated GitHub repository slug in the form `user/repo`.
 ///

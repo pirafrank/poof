@@ -1,8 +1,8 @@
 //! Main file handling 'download' command
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use log::{debug, info};
-use std::fs::{copy, create_dir_all, File};
+use std::fs::{File, copy, create_dir_all};
 use std::{
     io::{self, Read},
     path::{Component, Path, PathBuf},

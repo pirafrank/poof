@@ -119,10 +119,12 @@ fn test_download_asset_invalid_url() -> Result<()> {
     let result = download_asset(&filename, &download_url, &download_to);
 
     assert!(result.is_err());
-    assert!(result
-        .unwrap_err()
-        .to_string()
-        .contains("Cannot initiate download"));
+    assert!(
+        result
+            .unwrap_err()
+            .to_string()
+            .contains("Cannot initiate download")
+    );
 
     Ok(())
 }

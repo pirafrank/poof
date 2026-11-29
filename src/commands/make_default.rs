@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use log::debug;
 use log::{error, info};
 
@@ -130,7 +130,11 @@ pub fn set_default(repo: &str, version: Option<&str>) -> Result<()> {
     // List of executables to link
     let usable_binaries = filesys::find_usable_binaries(&install_dir);
     if usable_binaries.is_empty() {
-        bail!("No binaries found to set as default for version {} of {}. Consider reinstalling the version.", resolved_version, repo);
+        bail!(
+            "No binaries found to set as default for version {} of {}. Consider reinstalling the version.",
+            resolved_version,
+            repo
+        );
     }
     // Process each binary in wanted_dir
     for path in usable_binaries {

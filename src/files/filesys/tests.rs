@@ -191,12 +191,14 @@ fn create_repo_symlink_refuses_foreign_target() {
     std::fs::write(&foreign, b"foreign").unwrap();
     std::os::unix::fs::symlink(&foreign, &link).unwrap();
 
-    assert!(create_repo_symlink(
-        &repo.join("tool"),
-        &link,
-        &dir.path().join("data/owner/repo")
-    )
-    .is_err());
+    assert!(
+        create_repo_symlink(
+            &repo.join("tool"),
+            &link,
+            &dir.path().join("data/owner/repo")
+        )
+        .is_err()
+    );
     assert_eq!(std::fs::read(&foreign).unwrap(), b"foreign");
 }
 

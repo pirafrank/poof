@@ -531,9 +531,9 @@ mod install_binary_tests {
             && format!("{:?}", e).contains("Cannot determine")
         {
             eprintln!(
-                    "Skipping test_install_binary_basic: bin_dir unavailable in CI/sandboxed environment. \
+                "Skipping test_install_binary_basic: bin_dir unavailable in CI/sandboxed environment. \
                     This is expected when HOME or XDG dirs are not properly configured."
-                );
+            );
             return Ok(());
         }
 
@@ -603,10 +603,12 @@ mod install_binary_tests {
             install_binary(&slug, &source, &install_dir, &OsString::new())?;
             install_binary(&slug, &source, &install_dir, &OsString::from("other"))?;
             assert_eq!(fs::read(install_dir.join("other"))?, fs::read(&source)?);
-            assert!(!datadirs::get_bin_dir()
-                .context("Missing test bin directory")?
-                .join("tool")
-                .exists());
+            assert!(
+                !datadirs::get_bin_dir()
+                    .context("Missing test bin directory")?
+                    .join("tool")
+                    .exists()
+            );
             Ok(())
         })
     }
@@ -849,7 +851,9 @@ mod name_normalization_tests {
     #[test]
     fn asset_names_test_filename_metadata_tokens() {
         assert!(!filename_metadata_tokens("tool-apple.darwin").contains(&"apple.darwin".into()));
-        assert!(!filename_metadata_tokens("tool-linux.gnu-2-17").contains(&"linux.gnu-2-17".into()));
+        assert!(
+            !filename_metadata_tokens("tool-linux.gnu-2-17").contains(&"linux.gnu-2-17".into())
+        );
         assert!(filename_metadata_tokens("tool-linux-gnu-2.17").contains(&"linux-gnu-2.17".into()));
     }
 }
