@@ -8,9 +8,16 @@ from pathlib import Path
 import shutil
 
 
+HASH_CHUNK_SIZE = 65536
+
+
 def sha256(path):
     """Return the SHA-256 digest of a file."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(HASH_CHUNK_SIZE), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def finalize(source, destination, version, matrix):
@@ -33,7 +40,7 @@ def finalize(source, destination, version, matrix):
     for path in files:
         shutil.copyfile(path, destination / path.name)
     for record_path in destination.glob("*.build-environment.json"):
-        record = json.loads(record_path.read_text())
+        record = json.loads(record_path.read_text(encoding="utf-8"))
         archive = destination / record["artifact"]["name"]
         if (
             record["artifact"]["sha256"] != sha256(archive)
@@ -42,7 +49,8 @@ def finalize(source, destination, version, matrix):
             raise ValueError(f"Build record does not match archive: {record_path}")
     manifest = destination / f"poof-{version}-checksums.txt"
     manifest.write_text(
-        "".join(f"{sha256(destination / name)}  {name}\n" for name in sorted(expected))
+        "".join(f"{sha256(destination / name)}  {name}\n" for name in sorted(expected)),
+        encoding="utf-8",
     )
 
 
