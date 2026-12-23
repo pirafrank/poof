@@ -24,11 +24,14 @@ def finalize(source, destination, version, matrix):
     """Assemble release assets and write their checksums."""
     destination.mkdir(parents=True, exist_ok=False)
     expected = {"poof.1"}
+    records = []
     for entry in matrix["include"]:
-        base = f"poof-{version}-{entry['target']}"
-        expected.update(
-            base + suffix for suffix in (".tar.gz", ".spdx.json", ".build-environment.json")
-        )
+        target = entry["target"]
+        base = f"poof-{version}-{target}"
+        archive_name = base + ".tar.gz"
+        record_name = base + ".build-environment.json"
+        expected.update((archive_name, base + ".spdx.json", record_name))
+        records.append((target, archive_name, record_name))
     files = list(source.rglob("*"))
     files = [path for path in files if path.is_file()]
     names = [path.name for path in files]
@@ -39,12 +42,16 @@ def finalize(source, destination, version, matrix):
         )
     for path in files:
         shutil.copyfile(path, destination / path.name)
-    for record_path in destination.glob("*.build-environment.json"):
+    for target, archive_name, record_name in records:
+        record_path = destination / record_name
         record = json.loads(record_path.read_text(encoding="utf-8"))
-        archive = destination / record["artifact"]["name"]
+        artifact = record["artifact"]
+        if artifact["name"] != archive_name or artifact["target"] != target:
+            raise ValueError(f"Build record does not match expected target/archive: {record_path}")
+        archive = destination / archive_name
         if (
-            record["artifact"]["sha256"] != sha256(archive)
-            or record["artifact"]["size_bytes"] != archive.stat().st_size
+            artifact["sha256"] != sha256(archive)
+            or artifact["size_bytes"] != archive.stat().st_size
         ):
             raise ValueError(f"Build record does not match archive: {record_path}")
     manifest = destination / f"poof-{version}-checksums.txt"
