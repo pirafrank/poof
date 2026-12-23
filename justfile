@@ -138,13 +138,10 @@ docs:
 
 # Verify that all public items have documentation
 docs-verify-public:
-  tmp=$(mktemp)
-  cargo doc --no-deps 2> "$tmp"
-  if grep -q "warning\[missing_docs\]" "$tmp"; then
-  echo "Some public items are missing documentation" && rm -f "$tmp" && exit 1
-  else
-  echo "All public items have documentation" && rm -f "$tmp" && exit 0
-  fi
+  #!/usr/bin/env bash
+  set -euo pipefail
+  RUSTDOCFLAGS="${RUSTDOCFLAGS:+${RUSTDOCFLAGS} }-D missing_docs" cargo doc --no-deps
+  echo "All public items have documentation"
 
 # Verify that all items have documentation
 docs-verify-all:
